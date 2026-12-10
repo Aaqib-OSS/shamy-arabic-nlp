@@ -166,6 +166,13 @@ LEXICON = {
     "tamanya": "تمانية",
     "miyya": "مية",
     "gineh": "جنيه",
+    # Issue #462: Lexicon batch 42 — money and shopping words.
+    "geneh": "جنيه",
+    "5asm": "خصم",
+    "mizan": "ميزان",
+    "bae3": "بائع",
+    "tagara": "تجارة",
+    "fatora": "فاتورة",
     # Issue #373: Lexicon batch 4 — everyday Egyptian/MSA words whose long vowels or hamza
     # are dropped by the letter rules. Source: the standard Arabic and Egyptian spellings
     # given in the issue (احلى, رائع, ساعة, واحد, دلوقتي).

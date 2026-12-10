@@ -1808,3 +1808,16 @@ def test_arabizi_lexicon_batch_40(arabizi, expected):
 def test_arabizi_lexicon_batch_43(src, exp):
     """Six everyday words the letter rules spell wrongly need lexicon entries (issue #454)."""
     assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
+    ("geneh", "جنيه"),
+    ("5asm", "خصم"),
+    ("mizan", "ميزان"),
+    ("bae3", "بائع"),
+    ("tagara", "تجارة"),
+    ("fatora", "فاتورة"),
+])
+def test_arabizi_lexicon_batch_42(src, exp):
+    """Money and shopping words need lexicon entries (issue #462)."""
+    assert arabizi_to_arabic(src) == exp
