@@ -4,7 +4,8 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/shamy-arabic-nlp.svg)](https://pypi.org/project/shamy-arabic-nlp/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![tests](https://github.com/omarelshamy25x/shamy-arabic-nlp/actions/workflows/tests.yml/badge.svg)](https://github.com/omarelshamy25x/shamy-arabic-nlp/actions/workflows/tests.yml)
-[![docs](https://img.shields.io/badge/docs-shamy%20hub-d7613c)](https://omarelshamy25x.github.io/shamy/)
+[![API reference](https://img.shields.io/badge/docs-API%20reference-d7613c)](https://omarelshamy25x.github.io/shamy-arabic-nlp/)
+[![family hub](https://img.shields.io/badge/docs-family%20hub-555)](https://omarelshamy25x.github.io/shamy/)
 
 Arabic text tools in pure Python: normalization, Arabizi (Latin chat Arabic) to Arabic script, and a trainable dialect classifier baseline. No dependencies, no models to download.
 
