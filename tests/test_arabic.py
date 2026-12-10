@@ -1564,6 +1564,19 @@ def test_arabizi_doubled_vowel_words_keep_the_long_vowel(src, expected):
     assert arabizi_to_arabic(src) == expected
 
 
+@pytest.mark.parametrize("src,expected", [
+    ("sekka", "سكة"),
+    ("bakka", "بكة"),
+    ("dalla", "دلة"),
+    ("shadda", "شدة"),
+    ("7agg", "حج"),
+    ("mohammed", "محمد"),
+])
+def test_arabizi_doubled_consonant_writes_one_arabic_letter(src, expected):
+    """A doubled Latin consonant collapses to one Arabic letter, issue #465."""
+    assert arabizi_to_arabic(src) == expected
+
+
 def test_arabizi_aiwa_and_aywa_both_mean_aywa_yes():
     assert arabizi_to_arabic("aiwa") == "ايوه"
     assert arabizi_to_arabic("aywa") == "ايوه"
