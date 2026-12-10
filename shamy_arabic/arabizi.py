@@ -53,7 +53,10 @@ LEXICON = {
     # letters are mangled by the letter rules. Source: the standard Egyptian Arabic spellings
     # given in the issue (معلش, هي, انسى, صعبان, رخيص, فتة).
     "maalesh": "معلش", "hya": "هي", "ensa": "انسى", "so3ban": "صعبان", "rekhis": "رخيص", "fatta": "فتة",
-    "kitab": "كتاب", "7abibi": "حبيبي", "7abibti": "حبيبتي", "7abeby": "حبيبي", "kebir": "كبير", "kabir": "كبير", "salah": "صلاح", "mohamed": "محمد", "muhammad": "محمد", "ahmed": "احمد", "omar": "عمر", "ali": "علي",
+    "kitab": "كتاب", "7abibi": "حبيبي", "7abibti": "حبيبتي", "7abeby": "حبيبي", "kebir": "كبير", "kabir": "كبير", "salah": "صلاح", "mohamed": "محمد", "muhammad": "محمد",
+    # Issue #465: "mohammed" is the doubled-m variant of "mohamed"/"muhammad" (محمد); letter rules write موهمد (o -> و, h -> ه). Source: expected spelling in issue #465.
+    "mohammed": "محمد",
+    "ahmed": "احمد", "omar": "عمر", "ali": "علي",
     "allah": "الله", "rabbena": "ربنا", "sah": "صح", "sa7": "صح", "tamam": "تمام",
     # Issue #399: six everyday Egyptian words the letter rules misspell. Source: standard
     # Arabic/Egyptian spellings given in the issue (تعبان tired, جاية coming [f.],
@@ -416,6 +419,19 @@ def _convert_word(w: str) -> str:
                 else:
                     out.append(_DIGIT_MAP[c])
             elif c in _LETTERS:
+                # Issue #465: a doubled Latin consonant represents Arabic shadda
+                # gemination and writes one Arabic letter (sekka -> سكة, 7agg -> حج),
+                # except the two-lam divine suffix -llah (7amdellah -> حمدلله).
+                keep_llah = (
+                    c == "l"
+                    and i > 0
+                    and lw[i - 1] == "l"
+                    and i == n - 3
+                    and lw.endswith(("allah", "ellah", "illah", "ollah", "ullah"))
+                )
+                if i > 0 and lw[i - 1] == c and not keep_llah:
+                    i += 1
+                    continue
                 out.append(_LETTERS[c])
             elif c in "aeiou":
                 if i == 0:
