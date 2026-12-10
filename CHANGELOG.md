@@ -3,7 +3,22 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.1] - 2026-12-10
+
+### Changed
+- `normalize()` does its character rewrites in one `str.translate()` pass instead of six, and
+  folds the Arabic presentation forms inside that same pass. It is about 2.5x faster on the same
+  text (74,000 to 184,000 short sentences a second on the benchmark machine). The output is
+  unchanged: a 30,000-case comparison against 0.2.0 over random Arabic, digit, punctuation,
+  invisible and presentation-form text found no difference, and the suite is unchanged.
+
+### Added
+- `benchmarks/compare.py` measures `normalize()` and `strip_diacritics()` against the equivalent
+  pyarabic calls, and the README section "How it compares" reports what it printed.
+### Packaging
+- The PyPI page now carries the full trove classifiers (development status, Python 3.8 to 3.13,
+  `Typing :: Typed`, Arabic, text processing), a PEP 639 `MIT` license expression, and
+  Documentation, Changelog and Issues links, so the sidebar and the links are no longer empty.
 
 ### Fixed
 

@@ -6,5 +6,5 @@ from .dialect import DialectClassifier, default_classifier, predict_dialect, DIA
 __all__ = ["normalize", "strip_diacritics", "to_ascii_digits", "squeeze_repeats",
            "arabizi_to_arabic", "is_arabizi", "DialectClassifier", "default_classifier",
            "predict_dialect", "DIALECTS"]
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __author__ = "Omar Elshamy"

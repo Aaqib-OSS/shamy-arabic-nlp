@@ -176,6 +176,30 @@ For real work, retrain on a proper dataset. MADAR and NADI are the usual startin
 - **The dialect model is a baseline, not a product.** It is trained on about 100 short sentences written for this repository (`shamy_arabic/_corpus.py`) and tested on 15 held-out ones. High accuracy there does not mean it works on real social media text.
 - **Normalization is deliberately conservative.** `ya` and `ta_marbuta` are opt-in because Egyptian spelling distinguishes ى/ي and ة/ه in ways that matter for matching.
 
+## How it compares
+
+[pyarabic](https://github.com/linuxscout/pyarabic) is the library most Arabic text work in Python
+still reaches for, and it is the honest yardstick. `benchmarks/compare.py` measures the same task
+in both, on the machine you run it on:
+
+| task | shamy-arabic-nlp | pyarabic | ratio |
+| --- | ---: | ---: | ---: |
+| strip diacritics | 591,000/s | 505,000/s | 1.17x |
+| unify alef and hamza forms | 243,000/s | 1,104,000/s | 0.22x |
+| strip diacritics and unify alef | 184,000/s | 337,000/s | 0.55x |
+
+Measured on a shared container on 2026-12-10; the absolute numbers are that machine's, so read
+the ratios and rerun the script for your own. pyarabic answers each task with one compiled
+regex. `normalize()` does the whole pipeline in one pass, and the pipeline is longer: presentation
+forms, invisible marks, the Persian and Urdu look-alikes, digits, punctuation, stretched letters
+and runs of spaces. That is why it is about 2x slower than pyarabic's two-step chain on the same
+sentence, and faster on the one task the two do identically.
+
+What pyarabic has that this does not: stemming, root extraction, tokenization, a full orthography
+suite, and fifteen years of production use. Reach for it when you need those. Reach for this when
+you want the Arabizi converter, the dialect baseline, or the whole normalization pipeline in one
+call with no dependencies.
+
 ## Development
 
 The project is managed with [uv](https://docs.astral.sh/uv/).

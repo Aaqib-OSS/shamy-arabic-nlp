@@ -16,6 +16,61 @@ _PUNCT = str.maketrans({"؟": "?", "،": ",", "؛": ";", "٪": "%"})
 _REPEAT = re.compile(r"(?![\d.])(.)\1{2,}")
 _SPACES = re.compile(r"(?:[^\S\r\n]|\r(?!\n))+")
 
+# The steps below are all one-character rewrites or deletions, and none of them feeds a
+# later one, so normalize() does them in a single str.translate() pass. The table depends
+# on which options are on, so each combination is built once and cached.
+_DIACRITIC_RANGES = (
+    (0x0610, 0x061A), (0x064B, 0x065F), (0x0670, 0x0670),
+    (0x06D6, 0x06ED), (0x08D3, 0x08E1), (0x08E3, 0x08FF),
+)
+_PRESENTATION_BLOCKS = (
+    range(0xFB50, 0xFE00), range(0xFE70, 0xFF00), range(0x1EE00, 0x1EF00),
+)
+_TABLES: dict = {}
+
+
+def _build_table(alef: bool, ya: bool, ta_marbuta: bool, digits: bool,
+                 punct: bool, diacritics: bool) -> dict:
+    table: dict = {}
+    table.update(_INVISIBLE)
+    if diacritics:
+        for low, high in _DIACRITIC_RANGES:
+            for code in range(low, high + 1):
+                table[code] = None
+    table[ord(_TATWEEL)] = None
+    table.update(_ARABIC_LOOKALIKES)
+    if alef:
+        table.update(_ALEF)
+    if ya:
+        table[ord("\u0649")] = "\u064a"
+    if ta_marbuta:
+        table[ord("\u0629")] = "\u0647"
+    if digits:
+        table.update(_AR_DIGITS)
+        table.update(_AR_NUMBER_SEPARATORS)
+    if punct:
+        table.update(_PUNCT)
+    # Presentation forms and the Arabic mathematical letters fold to normal letters through
+    # NFKC, and the letters NFKC gives back still have to go through the map above. Doing it
+    # here keeps normalize() to one str.translate() pass instead of a regex scan plus one.
+    for block in _PRESENTATION_BLOCKS:
+        for code in block:
+            char = chr(code)
+            folded = unicodedata.normalize("NFKC", char)
+            if folded != char:
+                table[code] = folded.translate(table)
+    return table
+
+
+def _table(alef: bool, ya: bool, ta_marbuta: bool, digits: bool,
+           punct: bool, diacritics: bool) -> dict:
+    key = (alef, ya, ta_marbuta, digits, punct, diacritics)
+    table = _TABLES.get(key)
+    if table is None:
+        table = _TABLES[key] = _build_table(*key)
+    return table
+
+
 
 def fold_presentation_forms(text: str) -> str:
     """Presentation forms and Arabic mathematical letters to normal Arabic letters.
@@ -78,23 +133,7 @@ def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: boo
     they change meaning in dialects (e.g. Egyptian ة/ه and ى/ي differ in spelling habits).
     """
     _check_text(text, "normalize")
-    text = fold_presentation_forms(text)
-    text = text.translate(_INVISIBLE)
-    if diacritics:
-        text = strip_diacritics(text)
-    else:
-        text = text.replace(_TATWEEL, "")
-    text = text.translate(_ARABIC_LOOKALIKES)
-    if alef:
-        text = text.translate(_ALEF)
-    if ya:
-        text = text.replace("ى", "ي")
-    if ta_marbuta:
-        text = text.replace("ة", "ه")
-    if digits:
-        text = to_ascii_digits(text).translate(_AR_NUMBER_SEPARATORS)
-    if punct:
-        text = text.translate(_PUNCT)
+    text = text.translate(_table(alef, ya, ta_marbuta, digits, punct, diacritics))
     if repeats:
         text = squeeze_repeats(text, repeats)
     return _SPACES.sub(" ", text).strip()  # runs of spaces/tabs -> one space; newlines kept
