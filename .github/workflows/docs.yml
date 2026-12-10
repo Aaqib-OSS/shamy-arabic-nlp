@@ -23,7 +23,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pdoc .
-      - run: pdoc -o site ./shamy_arabic
+      - name: Build the API reference
+        run: |
+          pdoc -o site ./shamy_arabic \
+            --logo https://omarelshamy25x.github.io/shamy/icon-192.png \
+            --logo-link https://omarelshamy25x.github.io/shamy/ \
+            --footer-text "shamy-arabic-nlp - part of the shamy family: https://omarelshamy25x.github.io/shamy/"
       - run: touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -34,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${ steps.deployment.outputs.page_url }
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
