@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "shamy-arabic-nlp"
-version = "0.2.1"
+version = "0.3.0"
 description = "Arabic normalizer, Arabizi to Arabic converter and dialect classifier baseline. Pure Python. By Omar Elshamy."
 readme = "README.md"
 license = "MIT"
@@ -38,6 +38,11 @@ Changelog = "https://github.com/omarelshamy25x/shamy-arabic-nlp/blob/main/CHANGE
 Issues = "https://github.com/omarelshamy25x/shamy-arabic-nlp/issues"
 PyPI = "https://pypi.org/project/shamy-arabic-nlp/"
 
+
+[project.optional-dependencies]
+# The tokenizer's core needs nothing. These three are for split_clitics(), number_value()
+# and search_key(), which call the rest of the family instead of reimplementing it.
+tokenize = ["shamy-taqsim>=0.1", "shamy-arqam>=0.2", "shamy-huruf>=0.1"]
 
 [dependency-groups]
 dev = ["pytest>=7", "mypy>=1.14"]

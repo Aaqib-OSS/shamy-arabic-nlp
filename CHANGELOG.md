@@ -3,6 +3,23 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-10
+
+### Added
+- `tokenize()` splits Arabic text into tokens that carry the offsets they came from, so
+  `text[token.start:token.end] == token.text` always holds, with a `kind` of `word`, `number`,
+  `punct`, `emoji`, `url`, `hashtag`, `mention` or `symbol`. Arabic punctuation comes back as
+  its own token, `3:30` and `1,250` stay whole, and a word keeps its vowel marks and its tatweel.
+- `split_sentences()` splits at the Arabic and Latin sentence enders and at blank lines.
+- `split_clitics()`, `number_value()` and `search_key()` hand the work to shamy-taqsim,
+  shamy-arqam and shamy-huruf instead of reimplementing it. They need the `tokenize` extra; the
+  tokenizer itself needs nothing.
+- `benchmarks/tokenize_compare.py` measures the tokenizer against pyarabic on 24,338 characters
+  of real text (seed corpus, a chat paragraph set, and 20,000 characters of the Arabic Wikipedia
+  article "القاهرة", CC BY-SA 4.0, bundled under `benchmarks/data/`). The README carries the
+  result, including where we lose: no punctuation glued to a word against pyarabic's 173, no
+  number runs broken against its 4, and 2.3x slower per token.
+
 ## [0.2.1] - 2026-12-10
 
 ### Changed

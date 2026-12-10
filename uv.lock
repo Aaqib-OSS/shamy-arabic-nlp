@@ -766,8 +766,15 @@ wheels = [
 
 [[package]]
 name = "shamy-arabic-nlp"
-version = "0.2.1"
+version = "0.3.0"
 source = { editable = "." }
+
+[package.optional-dependencies]
+tokenize = [
+    { name = "shamy-arqam" },
+    { name = "shamy-huruf" },
+    { name = "shamy-taqsim" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -780,11 +787,44 @@ dev = [
 ]
 
 [package.metadata]
+requires-dist = [
+    { name = "shamy-arqam", marker = "extra == 'tokenize'", specifier = ">=0.2" },
+    { name = "shamy-huruf", marker = "extra == 'tokenize'", specifier = ">=0.1" },
+    { name = "shamy-taqsim", marker = "extra == 'tokenize'", specifier = ">=0.1" },
+]
+provides-extras = ["tokenize"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "mypy", specifier = ">=1.14" },
     { name = "pytest", specifier = ">=7" },
+]
+
+[[package]]
+name = "shamy-arqam"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/b8/16/c7a42d294625570ef804da5f6862cca5c3791b648a61dbeed4a11bec2ce9/shamy_arqam-0.2.0.tar.gz", hash = "sha256:470274da678a3491700fe0dc0ba507a2cdc154a707cd51611d96c32904549380", size = 21073, upload-time = "2026-12-06T17:48:58.748Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c1/fb/fd86fb2693652a8b642dcf7130091531bc28c6ed9133e05a380765f84600/shamy_arqam-0.2.0-py3-none-any.whl", hash = "sha256:e610792e315850460577c2aaea2d3351210ed73a4c72d97422b6847bc6d9c255", size = 16157, upload-time = "2026-12-06T17:48:57.919Z" },
+]
+
+[[package]]
+name = "shamy-huruf"
+version = "0.1.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d0/c6/f133fd3694809d1bad64911fa79ff8a56775b3b5bfe1bf93e490ee3773e3/shamy_huruf-0.1.1.tar.gz", hash = "sha256:06d45a489430cce4c04fc4f2ea5933a9b8c0f16fb3a29489769c07765fb6f6a0", size = 15087, upload-time = "2026-12-10T18:55:38.531Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/45/40/9acae6d14f6cf7017a6bbd4986f80e6e3b9db96a8632421114ca5267b30b/shamy_huruf-0.1.1-py3-none-any.whl", hash = "sha256:418980e3f19a0db26946ce309471ad3966b46ce2e15c675366b95c5e6dbab74f", size = 11092, upload-time = "2026-12-10T18:55:35.683Z" },
+]
+
+[[package]]
+name = "shamy-taqsim"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/45/50/187083e1f59d249ba10547559c646c32794c4947ff4d1a9f3c26673dd7e8/shamy_taqsim-0.1.0.tar.gz", hash = "sha256:b0ab31b67ab445c0256a041fa99375ccbe2dd4fa7646aa695a50538728d9a154", size = 8345, upload-time = "2026-12-08T03:27:15.425Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/70/d1/2496907c41ef6a5aabb4b66b9e09560eab53f70a549181e8e95996630afb/shamy_taqsim-0.1.0-py3-none-any.whl", hash = "sha256:08097a3f43095140dcf145a9603e8addb0bc8add975f1c630e3a005e3610dcf5", size = 8294, upload-time = "2026-12-08T03:27:14.678Z" },
 ]
 
 [[package]]
