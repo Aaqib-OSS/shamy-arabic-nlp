@@ -431,15 +431,21 @@ def _convert_word(w: str) -> str:
                     out.append("ي")      # medial i is often a long vowel in chat spelling
                 # short a/e inside a word: omitted (not written in Arabic)
             elif c == "'":
-                # Issue #439: an apostrophe is a hamza. Its seat follows the
-                # vowel before it (a -> أ, u/o -> ؤ, i/e -> ئ), and a word-initial
-                # apostrophe before a vowel takes أ. With no vowel before it the
-                # hamza stands alone (shay' -> شيء). Ayn spellings live in LEXICON.
-                j = i - 1
-                while j >= 0 and lw[j] == "'":
-                    j -= 1
-                prev = lw[j] if j >= 0 else ""
-                nxt = lw[i + 1] if i + 1 < n else ""
+                # Issue #439 / #464: an apostrophe is a hamza. Consecutive
+                # apostrophes collapse to one hamza. When preceded by a vowel,
+                # that vowel sets the seat (a -> أ, u/o -> ؤ, i/e -> ئ) so
+                # opposing vowels around it resolve to the preceding vowel.
+                # After a consonant, a medial apostrophe uses the following vowel
+                # (or defaults to أ between two consonants, never a bare ء inside
+                # a word); only word-final after a consonant stands alone (شيء).
+                if i > 0 and lw[i - 1] == "'":
+                    i += 1
+                    continue
+                prev = lw[i - 1] if i > 0 else ""
+                k = i + 1
+                while k < n and lw[k] == "'":
+                    k += 1
+                nxt = lw[k] if k < n else ""
                 if not prev:
                     if nxt in ("a", "e", "i", "o", "u"):
                         out.append("أ")
@@ -454,6 +460,13 @@ def _convert_word(w: str) -> str:
                     out.append("ئ")
                 elif prev == "a":
                     out.append("أ")
+                elif nxt:
+                    if nxt in ("u", "o"):
+                        out.append("ؤ")
+                    elif nxt in ("i", "e"):
+                        out.append("ئ")
+                    else:
+                        out.append("أ")
                 else:
                     out.append("ء")
             i += 1

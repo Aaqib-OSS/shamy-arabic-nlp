@@ -1077,6 +1077,34 @@ def test_arabizi_apostrophe_is_hamza(src, exp):
     assert arabizi_to_arabic(src) == exp
 
 
+@pytest.mark.parametrize("src,exp", [
+    ("mas'ala", "مسألة"),
+    ("mas'uul", "مسؤول"),
+    ("bada'", "بدأ"),
+    ("qara'", "قرأ"),
+    ("lu'lu'", "لؤلؤ"),
+    ("mo'tam", "مؤتم"),
+    ("bi'r", "بئر"),
+    ("ri'a", "رئة"),
+    ("be'r", "بئر"),
+    ("as'ela", "اسئلة"),
+    ("mar'a", "مرأة"),
+    ("yas'al", "يسأل"),
+])
+def test_arabizi_apostrophe_medial_and_vowel_seats(src, exp):
+    """Medial apostrophe after a consonant takes a seat instead of bare ء, issue #464."""
+    assert arabizi_to_arabic(src) == exp
+
+
+def test_arabizi_medial_apostrophe_never_emits_bare_hamza():
+    """No apostrophe sitting between two letters yields a bare ء inside the word."""
+    for left in ("b", "s", "k", "r", "a", "e", "i", "o", "u"):
+        for right in ("b", "t", "l", "a", "e", "i", "o", "u"):
+            word = f"m{left}'{right}m"
+            out = arabizi_to_arabic(word)
+            assert "ء" not in out, f"{word!r} -> {out!r} contains bare medial ء"
+
+
 def test_arabizi_leaves_mentions_and_hashtags():
     assert arabizi_to_arabic("@ahmed7 shof da") == "@ahmed7 شوف ده"
     assert arabizi_to_arabic("#ana_7abibi") == "#ana_7abibi"
