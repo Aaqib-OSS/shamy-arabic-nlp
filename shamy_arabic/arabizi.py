@@ -383,6 +383,16 @@ _PREFIX_AL = re.compile(r"^(el|al)(?=[a-z0-9']{2,})", re.I)
 _ARABIZI_VOWEL_PAIRS = {"ee", "oo", "aa", "ou", "ei", "ai", "ay"}
 
 
+# Issue #21: whole words that are ordinary English, not Arabizi. The letter rules read an
+# initial vowel as alef and a following l as lam, so "elephant" comes out as "البهنت" even
+# when the article is not split off. These words are left as typed instead. A spelling
+# heuristic cannot do this, because the English output is identical to the converted one.
+_ENGLISH_WORDS = frozenset("""
+    alarm alert alcohol algebra alien almost already also alternative always
+    album almond alphabet election electric elegance element elephant eleven else
+""".split())
+
+
 def _looks_english(rest: str) -> bool:
     if "ph" in rest or "ck" in rest:
         return True
@@ -397,6 +407,10 @@ def _convert_word(w: str) -> str:
     lw = w.lower()
     if lw in LEXICON:
         return LEXICON[lw]
+    # Issue #21: a common English word keeps its spelling; converting it would only look
+    # like an Arabic word that starts with the article.
+    if lw in _ENGLISH_WORDS:
+        return w
     # definite article
     m = _PREFIX_AL.match(lw)
     if m and not _looks_english(lw[m.end():]):
