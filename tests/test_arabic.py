@@ -987,16 +987,20 @@ def test_arabizi_wa_conjunction():
     assert arabizi_to_arabic("ana wa enta") == "انا و انت"
 
 
-@pytest.mark.parametrize("word,expected", [
-    ("elephant", "البهنت"),   # "ph" is not Arabizi: the el- is part of the word, not the article
-    ("alien", "الين"),        # "ie" is not an Arabizi vowel pair
-    ("election", "الكتيون"),  # "io" is not an Arabizi vowel pair
-    ("eloua", "الوة"),        # "ua" follows the allowed "ou" and overlaps with it
-])
-def test_el_al_prefix_not_taken_for_english_spellings(word, expected):
-    assert arabizi_to_arabic(word) == expected
-    # the old behaviour split off the article and converted the rest on its own
-    assert arabizi_to_arabic(word) != "ال" + arabizi_to_arabic(word[2:])
+@pytest.mark.parametrize("word", ["elephant", "alien", "election", "alert", "alarm"])
+def test_english_words_keep_their_spelling(word):
+    """Issue #21: an ordinary English word is not converted.
+
+    Converting it letter by letter starts with alef + lam, which reads as the Arabic
+    article, so "elephant" used to come out as "البهنت" and "alien" as "الين".
+    """
+    assert arabizi_to_arabic(word) == word
+    assert arabizi_to_arabic(word.capitalize()) == word.capitalize()
+
+
+def test_el_al_spelling_heuristic_still_skips_the_article():
+    # "ua" follows the allowed "ou" and overlaps with it
+    assert arabizi_to_arabic("eloua") == "الوة"
 
 
 @pytest.mark.parametrize("word,expected", [("el3eb", "العب"), ("elkheir", "الخير")])
