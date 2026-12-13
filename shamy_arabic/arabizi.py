@@ -351,6 +351,12 @@ LEXICON = {
     # 7esab -> حسب) and read the 7 of embare7 as ح without the alef.
     "doktor": "دكتور", "telefon": "تليفون", "mobile": "موبايل",
     "modeer": "مدير", "7esab": "حساب", "embare7": "امبارح",
+    # Issue #353 (Lexicon batch 28): everyday words whose long alef, emphatic sad, or doubled
+    # letters the letter rules drop (mesafer -> مسفر, 3asfour -> عسفور, bahr -> بهر). Source: the
+    # standard Arabic spellings given in the issue (مسافر traveller, عصفور bird, شغال working,
+    # بحر sea, راجل man, شاطر clever).
+    "mesafer": "مسافر", "3asfour": "عصفور", "shaghal": "شغال",
+    "bahr": "بحر", "rageel": "راجل", "shater": "شاطر",
 }
 
 # Multi-word LEXICON keys. They are replaced before the text is split into tokens, so the
