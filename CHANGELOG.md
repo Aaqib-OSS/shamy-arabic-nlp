@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.3.2] - 2026-12-13
 
 ### Fixed
 
@@ -13,6 +13,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `arabizi_to_arabic()` spells six everyday words instead of transliterating them letter by
   letter: `mesafer` is `مسافر`, `3asfour` is `عصفور`, `shaghal` is `شغال`, `bahr` is `بحر`,
   `rageel` is `راجل` and `shater` is `شاطر` (issue #353).
+- `arabizi_to_arabic()` leaves English words that carry an `x` as typed (`text`, `next`,
+  `box`, `max`, `six`), so the one-letter rule from 0.3.1 no longer turns them into Arabic
+  (`text` came out `تخت`). Arabizi words with an `x` still convert: `xayr` is `خير`
+  (issue #473).
+
 
 ## [0.3.1] - 2026-12-12
 
@@ -62,7 +67,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
-<<<<<<< HEAD
 - `arabizi_to_arabic()` now collapses doubled Latin consonants to a single Arabic letter instead of writing two copies (`sekka` -> `سكة`, `bakka` -> `بكة`, `dalla` -> `دلة`, `shadda` -> `شدة`, `7agg` -> `حج`), while preserving the two-lam `-llah` spelling (`7amdellah` -> `حمدلله`) and adding `"mohammed": "محمد"` to `LEXICON`, issue #465.
 - `arabizi_to_arabic()` now converts `jama3a`, `talib`, `emte7an`, `shughl`, `muwazzaf` and `rayes` to جامعة, طالب, امتحان, شغل, موظف and رئيس (were `جمعة`, `تليب`, `امتحن`, `شوغل`, `مووززف`, `ريس`), issue #453.
 - `is_arabizi()` now recognizes Arabic presentation-form letters as Arabic script, so pasted text containing them is not misclassified as Latin-only Arabizi (#441).
@@ -71,9 +75,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Lexicon entries for `doktor`, `telefon`, `mobile`, `modeer`, `7esab` and `embare7` (were `دوكتور`, `تلفون`, `موبيله`, `مودير`, `حسب`, `امبرح`), issue #454.
 - `normalize()` now also strips the Arabic letter mark (`U+061C`), the word joiner (`U+2060`), the bidi embeddings and overrides (`U+202A`-`U+202E`) and the bidi isolates (`U+2066`-`U+2069`), so text pasted with them compares equal to the same text without them. `U+200D` (ZWJ) is still kept, issue #443.
 - `arabizi_to_arabic()` reads a word-initial `2` as hamza on alef instead of a bare hamza that cannot start a word, so `2akl` is `أكل` and `2ams` is `أمس` (were `ءكل` and `ءمس`). Mid-word and word-final `2` are unchanged, and qaf words such as `2alb` stay lexicon entries. `2asl` is a lexicon entry for `أصل`, because the letter rules cannot tell ص from س, issue #442.
-=======
 - Fix `arabizi_to_arabic()` mapping of `x` to `خ` instead of `كس`.
->>>>>>> 69c89d37851c183a63212a8d39c33c4fd0a60cfc
 - `arabizi_to_arabic()` reads an apostrophe as a hamza instead of dropping it, so `sa'al` is `سأل` and `shay'` is `شيء` (were `سل` and `شي`); ayn spellings `ma'a` and `'arab` are lexicon entries, issue #439.
 - `normalize()` keeps newlines (it used to turn them into spaces, so multi-line text came back as one line). Runs of spaces and tabs still collapse to one space, and the result no longer starts or ends with a newline.
 - `normalize()` now folds the Urdu heh goal (U+06C1) to `ه`, as it already did for heh doachashmee (U+06BE).

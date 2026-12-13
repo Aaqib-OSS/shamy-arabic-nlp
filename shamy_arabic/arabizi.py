@@ -415,7 +415,12 @@ _ARABIZI_VOWEL_PAIRS = {"ee", "oo", "aa", "ou", "ei", "ai", "ay"}
 _ENGLISH_WORDS = frozenset("""
     alarm alert alcohol algebra alien almost already also alternative always
     album almond alphabet election electric elegance element elephant eleven else
+    box boxes text texts next max mix six fix exit extra example exact exactly
+    complex index xbox taxi tax linux proxy xml express export
 """.split())
+# Issue #473: with x mapped to خ, English words carrying an x came out Arabic (text -> تخت,
+# next -> نخت). They are ordinary English, so they are left as typed like the words above;
+# an Arabizi word with an x still converts, because the letter rule runs before this check.
 
 
 def _looks_english(rest: str) -> bool:

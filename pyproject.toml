@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "shamy-arabic-nlp"
-version = "0.3.1"
+version = "0.3.2"
 description = "Arabic normalizer, Arabizi to Arabic converter and dialect classifier baseline. Pure Python. By Omar Elshamy."
 readme = "README.md"
 license = "MIT"

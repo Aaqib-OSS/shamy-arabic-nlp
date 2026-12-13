@@ -1552,6 +1552,12 @@ def test_arabizi_x_transliteration(src, expected):
     assert arabizi_to_arabic(src) == expected
 
 
+@pytest.mark.parametrize("word", ["box", "text", "next", "max", "six", "example", "xbox"])
+def test_english_words_with_an_x_are_left_as_typed(word):
+    """Issue #473: the x letter rule is for Arabizi, not for English words carrying an x."""
+    assert arabizi_to_arabic(word) == word
+
+
 @pytest.mark.parametrize("src,expected", [
     ("kol sana w enta tayeb", "كل سنة و انت طيب"),
     ("ramadan kareem", "رمضان كريم"),
