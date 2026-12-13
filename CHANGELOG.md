@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `arabizi_to_arabic()` spells six everyday Egyptian words instead of transliterating them
+  letter by letter: `matba5` is `مطبخ`, `talaga` is `تلاجة`, `ghassala` is `غسالة`,
+  `mahatta` is `محطة`, `tazkara` is `تذكرة` and `fostan` is `فستان` (issue #404).
+
 ## [0.3.1] - 2026-12-12
 
 ### Fixed
