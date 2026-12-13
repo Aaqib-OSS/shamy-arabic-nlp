@@ -289,6 +289,12 @@ LEXICON = {
     # (قال said, قصر palace, قانون law, قرض loan, قلبك your heart, قديم old).
     "2al": "قال", "2asr": "قصر", "2anon": "قانون", "2erd": "قرض",
     "2albak": "قلبك", "2adim": "قديم",
+    # Issue #448 (Lexicon batch 36): time and study words whose qaf, long alef or
+    # taa marbuta the letter rules mangle. Source: the standard Arabic spellings given
+    # in the issue (مستقبل future, عصر age, أجازة holiday, تربية upbringing,
+    # مشكلة problem, مراكز centres).
+    "mosta2bal": "مستقبل", "3asr": "عصر", "agaza": "أجازة",
+    "tarbiya": "تربية", "moshkela": "مشكلة", "marakiz": "مراكز",
     # Issue #450 (Lexicon batch 37): everyday words whose qaf (2), long alef, emphatic
     # sad, or interdental letters are mangled by the letter rules. Source: the standard
     # Arabic spellings given in the issue (دقيقة minute, حادثة accident, حزام belt,
