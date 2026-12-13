@@ -192,6 +192,15 @@ LEXICON = {
     # 3atshan = thirsty, ga3an = hungry, na3san = sleepy, mabsoot = happy/glad).
     "za3lan": "زعلان", "farhan": "فرحان", "3atshan": "عطشان",
     "ga3an": "جعان", "na3san": "نعسان", "mabsoot": "مبسوط",
+    # Issue #404: Lexicon batch 33 — household and travel words. The letter rules spell them one
+    # letter at a time, which loses the doubled consonant and the long vowel these words carry
+    # (matba5 gives متبخ, not مطبخ). Source: native Egyptian usage. Written form and meaning:
+    # مطبخ kitchen, تلاجة fridge, غسالة washing machine, محطة station, تذكرة ticket, فستان dress.
+    # Two sentences as they are said: «اشتريت تذكرة القطر من المحطة» (I bought the train ticket
+    # from the station) and «الفستان في الدولاب، والأكل في المطبخ» (the dress is in the wardrobe,
+    # and the food is in the kitchen).
+    "matba5": "مطبخ", "talaga": "تلاجة", "ghassala": "غسالة",
+    "mahatta": "محطة", "tazkara": "تذكرة", "fostan": "فستان",
     # Issue #288: common Arabizi spellings of religious phrases. The letter rules turn the
     # doubled l and the 2 in these words into broken letters. Spellings and expected forms
     # are the standard Arabic ones given in the issue.
