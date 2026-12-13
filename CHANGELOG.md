@@ -10,6 +10,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `arabizi_to_arabic()` spells six everyday Egyptian words instead of transliterating them
   letter by letter: `matba5` is `مطبخ`, `talaga` is `تلاجة`, `ghassala` is `غسالة`,
   `mahatta` is `محطة`, `tazkara` is `تذكرة` and `fostan` is `فستان` (issue #404).
+- `arabizi_to_arabic()` spells six everyday words instead of transliterating them letter by
+  letter: `mesafer` is `مسافر`, `3asfour` is `عصفور`, `shaghal` is `شغال`, `bahr` is `بحر`,
+  `rageel` is `راجل` and `shater` is `شاطر` (issue #353).
 
 ## [0.3.1] - 2026-12-12
 

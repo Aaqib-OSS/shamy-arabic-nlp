@@ -1735,6 +1735,18 @@ def test_arabizi_lexicon_batch_35(arabizi, expected):
 
 
 @pytest.mark.parametrize("arabizi,expected", [
+    ("mesafer", "مسافر"),
+    ("3asfour", "عصفور"),
+    ("shaghal", "شغال"),
+    ("bahr", "بحر"),
+    ("rageel", "راجل"),
+    ("shater", "شاطر"),
+])
+def test_arabizi_lexicon_batch_28(arabizi, expected):
+    assert arabizi_to_arabic(arabizi) == expected
+
+
+@pytest.mark.parametrize("arabizi,expected", [
     ("da2i2a", "دقيقة"),
     ("7adsa", "حادثة"),
     ("7ezam", "حزام"),
