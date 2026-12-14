@@ -13,7 +13,14 @@ _AR_NUMBER_SEPARATORS = str.maketrans({"٫": ".", "٬": ","})
 _ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا"})
 _ARABIC_LOOKALIKES = str.maketrans({"ک": "ك", "ی": "ي", "ھ": "ه", "ہ": "ه"})
 _PUNCT = str.maketrans({"؟": "?", "،": ",", "؛": ";", "٪": "%"})
-_REPEAT = re.compile(r"(?![\d.])(.)\1{2,}")
+# Issue #278: only a run of an Arabic letter collapses. The class holds letters and nothing
+# else, so tatweel (U+0640), the harakat (U+064B-U+0652), digits, dots, Latin letters,
+# punctuation and emoji are all left as written: "جداااا" -> "جدا", but "coool", "!!!",
+# "😀😀😀" and "http://exaaample.com" come back unchanged.
+_AR_LETTER = ("\u0620-\u063F\u0641-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6"
+              "\u06EE\u06EF\u06FA-\u06FC\u06FF\u0750-\u077F\u08A0-\u08B4"
+              "\u08B6-\u08C8")
+_REPEAT = re.compile("([%s])\\1{2,}" % _AR_LETTER)
 _SPACES = re.compile(r"(?:[^\S\r\n]|\r(?!\n))+")
 
 # The steps below are all one-character rewrites or deletions, and none of them feeds a
@@ -101,10 +108,11 @@ def to_ascii_digits(text: str) -> str:
 
 
 def squeeze_repeats(text: str, keep: int = 2) -> str:
-    """Collapse runs of 3+ identical characters ('جداااا' -> 'جدا' when keep=1).
+    """Collapse runs of 3+ identical Arabic letters ('جداااا' -> 'جدا' when keep=1).
 
-    Runs of digits are left alone, so numbers such as '1000' keep their zeros.
-    Runs of dots are left alone too, so an ellipsis ('...') stays as it is.
+    Only a run of an Arabic letter collapses. Digits ('1000'), dots ('...'), Latin letters
+    ('coool'), punctuation ('!!!') and emoji are left exactly as they are, and so are tatweel
+    and the harakat, which are marks rather than letters (issue #278).
 
     keep must be at least 1. keep=0 would delete every run of 3 or more characters
     outright, so it raises ValueError. To leave repeats alone, skip the call
@@ -125,7 +133,8 @@ def normalize(text: str, *, alef: bool = True, ya: bool = False, ta_marbuta: boo
 
     alef: أ إ آ -> ا          ya: ى -> ي           ta_marbuta: ة -> ه
     digits: ٠-٩ -> 0-9; ٫ ٬ -> . ,    punct: ؟ ، ؛ -> ? , ;
-    repeats: collapse 3+ repeated chars to this many (0 disables)
+    repeats: collapse 3+ repeated Arabic letters to this many (0 disables); other characters
+             are left alone
     Invisible marks are stripped: U+200B, U+200C, U+200E, U+200F, U+FEFF, U+061C (Arabic letter mark),
     U+2060 (word joiner), U+202A-U+202E (bidi embeddings and overrides) and U+2066-U+2069 (bidi isolates).
     U+200D (ZWJ) is kept.

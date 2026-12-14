@@ -3,6 +3,22 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-14
+
+### Changed
+
+- `normalize()` and `squeeze_repeats()` collapse a run of three or more only when the repeated
+  character is an Arabic letter (issue #278, option 3). A run of an Arabic letter still collapses
+  (`جداااا` -> `جدا`, `هههههه` -> `ه`); these no longer change:
+  - `coool` was `col`
+  - `!!!` was `!`
+  - `😀😀😀` was `😀`
+  - `http://exaaample.com` was `http://example.com`
+  Tatweel and the harakat are marks rather than letters, so a run of either does not collapse;
+  `normalize()` still strips both, which is a separate step.
+- `predict_dialect()` keeps the call it always made, `normalize(text, ya=True, repeats=1)`, so it
+  gets the narrowed rule rather than a bypass.
+
 ## [0.3.2] - 2026-12-13
 
 ### Fixed

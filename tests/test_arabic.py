@@ -117,13 +117,15 @@ def test_squeeze_repeats_edge_cases():
     assert squeeze_repeats("hello", 1) == "hello"
     assert squeeze_repeats("هههههه", 1) == "ه"
     assert squeeze_repeats("هههههه", 3) == "ههه"
-    assert squeeze_repeats("كـــــتاب", 2) == "كــتاب"
-    assert squeeze_repeats("هههههه hello coool", 2) == "هه hello cool"
+    # Issue #278: a tatweel run is not a run of letters, so it stays as written here;
+    # normalize() still strips the tatweel, which is a separate step.
+    assert squeeze_repeats("كـــــتاب", 2) == "كـــــتاب"
+    assert squeeze_repeats("هههههه hello coool", 2) == "هه hello coool"
 
 def test_squeeze_repeats_short_run_with_large_keep():
     assert squeeze_repeats("aaa", keep=5) == "aaa"
     assert squeeze_repeats("aaa", keep=4) == "aaa"
-    assert squeeze_repeats("aaaaaaa", keep=3) == "aaa"
+    assert squeeze_repeats("aaaaaaa", keep=3) == "aaaaaaa"
     assert normalize("aaa", repeats=5) == "aaa"
 
 def test_normalize_arabic_number_separators():
@@ -220,11 +222,13 @@ def test_normalize_is_idempotent(src):
 @pytest.mark.parametrize("src,expected", [
     ("😀", "😀"),
     ("😀😀", "😀😀"),
-    ("😀😀😀", "😀"),
-    ("wow 😀😀😀 nice", "wow 😀 nice"),
+    ("😀😀😀", "😀😀😀"),
+    ("wow 😀😀😀 nice", "wow 😀😀😀 nice"),
     ("😀😁😀", "😀😁😀"),
+    ("👍🏽👍🏽👍🏽", "👍🏽👍🏽👍🏽"),
 ])
-def test_normalize_collapses_runs_of_repeated_emoji(src, expected):
+def test_normalize_leaves_runs_of_repeated_emoji_alone(src, expected):
+    """Issue #278: only a run of an Arabic letter collapses, so an emoji run is untouched."""
     assert normalize(src) == expected
 
 
@@ -1017,7 +1021,7 @@ def test_squeeze_repeats_rejects_keep_below_one(keep):
 
 def test_normalize_repeats_zero_leaves_repeats_alone():
     assert normalize("مصرررر", repeats=0) == "مصرررر"
-    assert squeeze_repeats("aaab", 1) == "ab"
+    assert squeeze_repeats("aaab", 1) == "aaab"
 
 
 def test_version_matches_pyproject():
@@ -1044,8 +1048,30 @@ def test_normalize_keeps_digit_runs(src, expected):
 
 
 def test_squeeze_repeats_leaves_digit_runs():
-    assert squeeze_repeats("aaa1000", 1) == "a1000"
+    assert squeeze_repeats("aaa1000", 1) == "aaa1000"
     assert squeeze_repeats("1000", 2) == "1000"
+
+
+def test_repeats_collapse_only_arabic_letters():
+    """Issue #278, option 3: a run collapses only when the repeated character is a letter."""
+    # Arabic letters still collapse, which is what the rule exists for.
+    assert normalize("جداااا") == "جدا"
+    assert normalize("هههههه") == "ه"
+    assert normalize("مصرررر") == "مصر"
+    # Everything else is left as written.
+    assert normalize("coool") == "coool"
+    assert normalize("!!!") == "!!!"
+    assert normalize("😀😀😀") == "😀😀😀"
+    assert normalize("http://exaaample.com") == "http://exaaample.com"
+    assert normalize("انتظرررررر ...") == "انتظر ..."
+
+
+def test_repeats_leave_tatweel_and_the_harakat_alone():
+    """Issue #278: tatweel and the harakat are marks, not letters, so their runs do not collapse."""
+    assert squeeze_repeats("جـــدا", 1) == "جـــدا"
+    assert squeeze_repeats("جدّّّدا", 1) == "جدّّّدا"
+    # normalize() still strips the tatweel and the harakat, which is a different step.
+    assert normalize("جـــدا") == "جدا"
 
 
 def test_normalize_keeps_ellipsis():
@@ -1407,7 +1433,7 @@ def test_squeeze_repeats_rejects_non_int_keep(bad_keep):
 
 
 def test_squeeze_repeats_keeps_valid_int():
-    assert squeeze_repeats("aaaa", keep=2) == "aa"
+    assert squeeze_repeats("aaaa", keep=2) == "aaaa"
 
 
 @pytest.mark.parametrize("bad_alpha", [float("nan"), float("inf"), float("-inf")])
