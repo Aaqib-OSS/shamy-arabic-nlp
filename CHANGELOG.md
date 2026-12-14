@@ -8,7 +8,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - `predict_dialect()` reads the MSA function words هؤلاء, ولكن and إنه as MSA instead of a
-  dialect (issue #69). The seed corpus had no MSA sentence that used them.
+  dialect (issue #69). The seed corpus had no MSA sentence that used them. Measured against
+  the previous tree, eleven inputs move and all of them toward MSA: also أنه, أنها, إنها, طالب,
+  قال, كان, هم and يكون. No MSA input moves to a dialect. Sentences contributed by assemsabry
+  in #478.
 
 ## [0.4.0] - 2026-12-14
 
