@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `predict_dialect()` reads the MSA function words هؤلاء, ولكن and إنه as MSA instead of a
+  dialect (issue #69). The seed corpus had no MSA sentence that used them.
+
 ## [0.4.0] - 2026-12-14
 
 ### Changed
