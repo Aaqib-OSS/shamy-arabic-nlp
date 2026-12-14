@@ -792,6 +792,11 @@ def test_is_arabizi():
 def test_is_arabizi_chat_sentences(text, expected):
     assert is_arabizi(text) is expected
 
+def test_msa_function_words_are_not_read_as_dialect():
+    # Issue #69: these classic MSA function words had no MSA sentence in the seed corpus.
+    for word in ("هؤلاء", "ولكن", "إنه"):
+        assert predict_dialect(word) == "MSA"
+
 def test_classifier_heldout_accuracy():
     clf = DialectClassifier().fit(TRAIN)
     acc = clf.accuracy(TEST)
