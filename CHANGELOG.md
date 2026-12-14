@@ -19,6 +19,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `predict_dialect()` keeps the call it always made, `normalize(text, ya=True, repeats=1)`, so it
   gets the narrowed rule rather than a bypass.
 
+### Fixed
+
+- `arabizi_to_arabic()` spells six everyday time and study words instead of transliterating them
+  letter by letter: `mosta2bal` is `مستقبل`, `3asr` is `عصر`, `agaza` is `أجازة`, `tarbiya` is
+  `تربية`, `moshkela` is `مشكلة` and `marakiz` is `مراكز` (issue #448, contribution from Beehtrix
+  in #477).
+
 ## [0.3.2] - 2026-12-13
 
 ### Fixed
