@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this library in work you publish, cite it with the metadata below."
+title: shamy-arabic-nlp
+type: software
+authors:
+  - family-names: Elshamy
+    given-names: Omar
+    website: "https://github.com/omarelshamy25x"
+repository-code: "https://github.com/omarelshamy25x/shamy-arabic-nlp"
+url: "https://pypi.org/project/shamy-arabic-nlp/"
+license: MIT
+abstract: "Arabic text normalization, Arabizi (Latin chat Arabic) to Arabic script, and a dialect classifier baseline. Pure Python, no dependencies."
+keywords:
+  - arabic
+  - nlp
+  - arabizi
+  - normalization
+  - dialect
