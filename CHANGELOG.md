@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- `split_sentences()` keeps runs of sentence enders (such as `...` and `؟!`) and a
+  trailing closing quote or bracket with the preceding sentence instead of emitting
+  punctuation-only fragments (issue #483).
 - `predict_dialect()` reads the MSA function words هؤلاء, ولكن and إنه as MSA instead of a
   dialect (issue #69). The seed corpus had no MSA sentence that used them. Measured against
   the previous tree, eleven inputs move and all of them toward MSA: also أنه, أنها, إنها, طالب,

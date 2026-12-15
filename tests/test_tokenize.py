@@ -135,6 +135,24 @@ def test_a_full_stop_inside_a_number_does_not_end_a_sentence():
         ["السعر 3.14 جنيه.", "تمام"]
 
 
+@pytest.mark.parametrize("text,expected", [
+    ("نعم... لا.", ["نعم...", "لا."]),
+    ("ماذا؟! نعم.", ["ماذا؟!", "نعم."]),
+    ('قال "مرحبا." ثم خرج.', ['قال "مرحبا."', "ثم خرج."]),
+    ("انتظر… ثم ذهب.", ["انتظر…", "ثم ذهب."]),
+    ("...", []),
+    ("؟!", []),
+])
+def test_sentence_ender_runs_and_closing_quotes(text, expected):
+    sentences = split_sentences(text)
+    assert [sentence.text for sentence in sentences] == expected
+    for prev, curr in zip(sentences, sentences[1:]):
+        assert prev.end <= curr.start
+    for sentence in sentences:
+        assert text[sentence.start:sentence.end] == sentence.text
+        assert sentence.text == sentence.text.strip()
+
+
 def test_clitics_compose_with_taqsim():
     pytest.importorskip("shamy_taqsim")
     token = tokenize("والكتاب")[0]

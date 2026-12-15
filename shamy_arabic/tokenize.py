@@ -31,6 +31,8 @@ __all__ = ["Token", "Sentence", "tokenize", "split_sentences", "split_clitics",
 #: Punctuation that ends a sentence. The full stop only ends one when it is not inside a
 #: number, which the token stream already decides: ``3.30`` is one number token.
 SENTENCE_ENDERS = frozenset(".!?\u061f\u061b\u2026\u06d4")
+_CLOSING_PUNCT = frozenset("\"'»”’)]}")
+_CONTENT_KINDS = frozenset(("word", "number", "emoji", "url", "hashtag", "mention"))
 
 #: Every ``kind`` a :class:`Token` can have.
 TOKEN_KINDS = ("word", "number", "punct", "emoji", "url", "hashtag", "mention", "symbol")
@@ -108,8 +110,16 @@ def tokenize(text: str) -> List[Token]:
     return tokens
 
 
+def _has_content(tokens: List[Token], start: int, end: int) -> bool:
+    return any(tokens[k].kind in _CONTENT_KINDS for k in range(start, end + 1))
+
+
 def split_sentences(text: str) -> List[Sentence]:
     """Split ``text`` into sentences at the Arabic and Latin sentence enders and blank lines.
+
+    Runs of sentence enders (such as ``...`` or ``؟!``) and any closing quote or bracket
+    immediately following an ender stay with the preceding sentence. Fragments with no word
+    or content token are never emitted on their own.
 
     A sentence is returned trimmed, and its span indexes the input. An empty string gives no
     sentences. Raises TypeError when ``text`` is not a str.
@@ -121,24 +131,48 @@ def split_sentences(text: str) -> List[Sentence]:
         return []
 
     sentences: List[Sentence] = []
-    first: Optional[Token] = None
-    last: Optional[Token] = None
-    previous: Optional[Token] = None
-    for token in tokens:
-        if first is None:
-            first = token
-        elif previous is not None:
-            gap = text[previous.end:token.start]
-            if "\n\n" in gap:
-                sentences.append(Sentence(text[first.start:previous.end], first.start, previous.end))
-                first = token
-        previous = token
-        last = token
+    start_idx: Optional[int] = None
+    i = 0
+    n = len(tokens)
+    while i < n:
+        token = tokens[i]
+        if start_idx is None:
+            start_idx = i
+        elif "\n\n" in text[tokens[i - 1].end : token.start]:
+            if _has_content(tokens, start_idx, i - 1):
+                prev_end = tokens[i - 1].end
+                start = tokens[start_idx].start
+                sentences.append(Sentence(text[start:prev_end], start, prev_end))
+            start_idx = i
+
         if token.kind == "punct" and token.text in SENTENCE_ENDERS:
-            sentences.append(Sentence(text[first.start:token.end], first.start, token.end))
-            first = None
-    if first is not None and last is not None:
-        sentences.append(Sentence(text[first.start:last.end], first.start, last.end))
+            end_idx = i
+            while end_idx + 1 < n:
+                nxt = tokens[end_idx + 1]
+                gap = text[tokens[end_idx].end : nxt.start]
+                if "\n\n" in gap:
+                    break
+                if nxt.kind == "punct" and nxt.text in SENTENCE_ENDERS:
+                    end_idx += 1
+                    continue
+                if nxt.text in _CLOSING_PUNCT and gap == "":
+                    end_idx += 1
+                    continue
+                break
+            if _has_content(tokens, start_idx, end_idx):
+                start = tokens[start_idx].start
+                end = tokens[end_idx].end
+                sentences.append(Sentence(text[start:end], start, end))
+            start_idx = None
+            i = end_idx + 1
+            continue
+
+        i += 1
+
+    if start_idx is not None and _has_content(tokens, start_idx, n - 1):
+        start = tokens[start_idx].start
+        end = tokens[n - 1].end
+        sentences.append(Sentence(text[start:end], start, end))
     return sentences
 
 
