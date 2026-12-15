@@ -68,6 +68,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The same rule changes English words with an `x` in them: `box` now gives `بوخ`, where it
   gave `بوكس`, and `xbox` gives `خبوخ`. That is what one letter to one letter costs; write
   the loanword in the Arabic spelling you want if it matters.
+- Return `None` from `number_value()` for time and version tokens that do not
+  represent a single numeric value.
 
 ## [0.3.0] - 2026-12-10
 

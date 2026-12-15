@@ -167,6 +167,11 @@ def test_number_value_composes_with_arqam():
     assert number_value(tokenize("٣٠")[0]) == 30
     assert number_value(tokenize("كتاب")[0]) is None
 
+    # Number-shaped tokens that are not single numeric values
+    assert number_value(tokenize("3:30")[0]) is None
+    assert number_value(tokenize("12:30:45")[0]) is None
+    assert number_value(tokenize("1.5.2")[0]) is None
+
 
 def test_search_key_composes_with_huruf():
     pytest.importorskip("shamy_huruf")
