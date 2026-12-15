@@ -1969,3 +1969,22 @@ def test_arabizi_lexicon_batch_42(src, exp):
 ])
 def test_arabizi_lexicon_batch_12(src, exp):
     assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
+    ("1,250", "1,250"),
+    ("5,000,000", "5,000,000"),
+    ("3,5", "3,5"),
+    ("السعر 1,250 جنيه", "السعر 1,250 جنيه"),
+])
+def test_arabizi_comma_inside_number_is_kept(src, exp):
+    assert arabizi_to_arabic(src) == exp
+
+
+@pytest.mark.parametrize("src,exp", [
+    ("hello, world", "هلو، ورلد"),
+    ("hello, world?", "هلو، ورلد؟"),
+    ("hello, 250", "هلو، 250"),
+])
+def test_arabizi_comma_outside_number_still_converts(src, exp):
+    assert arabizi_to_arabic(src) == exp

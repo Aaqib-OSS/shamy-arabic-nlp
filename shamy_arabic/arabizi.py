@@ -588,6 +588,10 @@ def arabizi_to_arabic(text: str) -> str:
         if tok == "?":
             return "؟"
         if tok == ",":
+            before = text[m.start() - 1 : m.start()]
+            after = text[m.end() : m.end() + 1]
+            if before.isdigit() and after.isdigit():
+                return ","
             return "،"
         return _convert_word(tok)
 

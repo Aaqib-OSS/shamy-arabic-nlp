@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- `arabizi_to_arabic()` keeps a comma inside a number as typed (`1,250`, `5,000,000`, `3,5`)
+  instead of converting it to `،` (issue #479).
 - `split_sentences()` keeps runs of sentence enders (such as `...` and `؟!`) and a
   trailing closing quote or bracket with the preceding sentence instead of emitting
   punctuation-only fragments (issue #483).
