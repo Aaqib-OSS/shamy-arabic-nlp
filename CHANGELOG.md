@@ -18,6 +18,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   قال, كان, هم and يكون. No MSA input moves to a dialect. Sentences contributed by assemsabry
   in #478.
 
+### Packaging
+
+- The sdist now carries the tests, the benchmark and its data, the changelog, CONTRIBUTING
+  and CITATION.cff, so a reader who builds from source can run the suite and read what
+  changed. This needs the next release to reach PyPI; it is written here so it cannot be
+  missed when that release is cut.
+
 ## [0.4.0] - 2026-12-14
 
 ### Changed
