@@ -52,6 +52,9 @@ dev = ["pytest>=7", "mypy>=1.14"]
 # The package lives at the repository root rather than under src/.
 module-root = ""
 module-name = "shamy_arabic"
+# What a reader who downloads the sdist should get: the tests, the benchmark that backs the
+# README's comparison, the changelog and the citation.
+source-include = ["tests/**", "benchmarks/**", "CHANGELOG.md", "CONTRIBUTING.md", "CITATION.cff"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
