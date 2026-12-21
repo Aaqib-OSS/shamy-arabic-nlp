@@ -76,7 +76,7 @@ Python 3.8 or newer. No dependencies.
 The tokenizer's core needs nothing either. Its three helpers use the rest of the family, which
 you install with one extra: `pip install "shamy-arabic-nlp[tokenize]"`.
 
-The other libraries in this family: shamy-arabic-nlp (normalization and Arabizi), shamy-huruf (spelling folding), shamy-tashkeel (vowel marks), shamy-tashih (typo repair), shamy-tarqim (punctuation), shamy-taqsim (clitics), shamy-arqam (digits and numbers), shamy-hijri (Umm al-Qura dates), shamy-waqt (relative time), shamy-jadwal (tables).
+The other libraries in this family: shamy-huruf (spelling folding), shamy-tashkeel (vowel marks), shamy-tashih (typo repair), shamy-tarqim (punctuation), shamy-taqsim (clitics), shamy-arqam (digits and numbers), shamy-hijri (Umm al-Qura dates), shamy-waqt (relative time), shamy-jadwal (tables).
 
 ## Quick start
 
