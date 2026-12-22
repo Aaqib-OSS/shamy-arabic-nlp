@@ -792,6 +792,30 @@ def test_is_arabizi():
 def test_is_arabizi_chat_sentences(text, expected):
     assert is_arabizi(text) is expected
 
+
+@pytest.mark.parametrize("text,arabic", [
+    ("3'areeb", "غريب"),
+    ("3'eer", "غير"),
+    ("6'ahr", "ظهر"),
+    ("9'aif", "ضيف"),
+    ("7'air", "خير"),
+])
+def test_is_arabizi_digit_apostrophe_letters(text, arabic):
+    # 3' 6' 9' 7' are the Gulf chat spellings of غ ظ ض خ. The converter already reads
+    # them, and is_arabizi() has to see them too.
+    assert is_arabizi(text)
+    assert arabizi_to_arabic(text) == arabic
+
+
+@pytest.mark.parametrize("text", ["il 3'ada", "ma 3'eerak", "6'ahri y3awerni"])
+def test_is_arabizi_digit_apostrophe_sentences(text):
+    assert is_arabizi(text)
+
+
+@pytest.mark.parametrize("text", ["it's 3'o clock", "I'm 6'2 tall", "room 9'b"])
+def test_is_arabizi_digit_apostrophe_needs_three_letters(text):
+    assert not is_arabizi(text)
+
 def test_msa_function_words_are_not_read_as_dialect():
     # Issue #69: these classic MSA function words had no MSA sentence in the seed corpus.
     for word in ("هؤلاء", "ولكن", "إنه"):

@@ -543,7 +543,9 @@ def is_arabizi(text: str) -> bool:
     """True if at least one in four tokens looks like Latin-script Arabic.
 
     A token counts when it is a known lexicon word, or has at least three
-    letters and an Arabizi digit next to a letter. Empty text and any text
+    letters and an Arabizi digit next to a letter. A digit with an apostrophe
+    before the letter (``3'areeb``, ``6'ahr``, ``9'aif``) also counts, since
+    3', 6', 9' and 7' are the letters غ ظ ض خ. Empty text and any text
     containing Arabic-script letters return ``False``.
     """
     _check_text(text, "is_arabizi")
@@ -556,7 +558,7 @@ def is_arabizi(text: str) -> bool:
         if t in LEXICON
         or (
             sum(c.isalpha() for c in t) >= 3
-            and re.search(r"[a-z][2356789]|[2356789][a-z]", t)
+            and re.search(r"[a-z][2356789]|[2356789]'?[a-z]", t)
         )
     )
     return hits / len(toks) >= 0.25

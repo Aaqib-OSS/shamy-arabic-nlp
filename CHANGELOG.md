@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- `is_arabizi()` counts words spelled with a digit and an apostrophe, as Gulf chat writes غ ظ ض خ
+  (`3'areeb`, `6'ahr`, `9'aif`, `7'air`). `arabizi_to_arabic()` already converted them, but
+  `is_arabizi()` only looked for a digit directly next to a letter, so `3'areeb` and `il 3'ada`
+  returned `False`.
 - `arabizi_to_arabic()` keeps a comma inside a number as typed (`1,250`, `5,000,000`, `3,5`)
   instead of converting it to `،` (issue #479).
 - `split_sentences()` keeps runs of sentence enders (such as `...` and `؟!`) and a
