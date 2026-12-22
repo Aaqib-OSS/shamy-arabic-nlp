@@ -1307,6 +1307,13 @@ def test_classifier_fit_annotations_match_supported_inputs():
         classifier = DialectClassifier()
         assert classifier.fit(data) is classifier
         assert classifier.accuracy([("مرحبا", "MSA")]) == 1.0
+def test_the_docstring_examples_run():
+    """The package docstring is the API reference's front page; its examples have to run."""
+    import shamy_arabic
+
+    assert doctest.testmod(shamy_arabic).failed == 0
+
+
 def test_readme_python_example_doctest():
     readme_path = pathlib.Path(__file__).resolve().parents[1] / "README.md"
     readme_text = readme_path.read_text(encoding="utf-8")
