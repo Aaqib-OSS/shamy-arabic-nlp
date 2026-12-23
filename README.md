@@ -194,6 +194,16 @@ For real work, retrain on a proper dataset. MADAR and NADI are the usual startin
   knows, which is a rule about spelling, not an analysis.
 - **The tokenizer is slower than pyarabic's.** It is about 2x slower per token because it
   matches URLs, hashtags, mentions, emoji clusters and numbers before it looks at a word.
+- **`x` is read as خ, and English words are left as typed.** The letter rule reads `x` as `خ`,
+  which is the common chat spelling (`xayr` -> `خير`, `xams` -> `خمس`). English words that carry
+  an `x` stay as written rather than being transliterated (`text`, `next`, `box`, `max`), so an
+  Arabizi word with an `x` that is not in `LEXICON` can be left alone too. The lexicon is where
+  you fix that for your own domain.
+- **Repeat collapsing is for Arabic letters only.** `normalize()` collapses a run of three or more
+  only when the repeated character is an Arabic letter: `جداااا` becomes `جدا`, while `coool`,
+  `!!!`, `😀😀😀` and a URL stay as written. Emphasis typed by repeating a Latin letter is not
+  normalised for you, and neither is a run of tatweel or harakat, which `normalize()` strips
+  instead.
 - **Normalization is deliberately conservative.** `ya` and `ta_marbuta` are opt-in because Egyptian spelling distinguishes ى/ي and ة/ه in ways that matter for matching.
 
 ## How it compares
