@@ -10,6 +10,7 @@ libraries: pyarabic does a lot this library does not, and the two are not interc
 
 import sys
 import time
+from importlib.metadata import version
 
 import pyarabic.araby as araby
 
@@ -53,6 +54,7 @@ def main():
     for name, ours, theirs in tasks:
         a, b = rate(ours), rate(theirs)
         print(f"| {name} | {a:,.0f}/s | {b:,.0f}/s | {a / b:.2f}x |")
+    print("\nMeasured against pyarabic %s." % version("pyarabic"))
 
 
 if __name__ == "__main__":

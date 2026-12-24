@@ -219,7 +219,8 @@ in both, on the machine you run it on:
 | strip diacritics and unify alef | 184,000/s | 337,000/s | 0.55x |
 
 Measured on a shared container on 2026-12-10; the absolute numbers are that machine's, so read
-the ratios and rerun the script for your own. pyarabic answers each task with one compiled
+the ratios and rerun the script for your own, which prints the version of pyarabic it measured
+against. pyarabic answers each task with one compiled
 regex. `normalize()` does the whole pipeline in one pass, and the pipeline is longer: presentation
 forms, invisible marks, the Persian and Urdu look-alikes, digits, punctuation, stretched letters
 and runs of spaces. That is why it is about 2x slower than pyarabic's two-step chain on the same

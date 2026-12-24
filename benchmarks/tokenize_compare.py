@@ -19,6 +19,7 @@ import pathlib
 import re
 import sys
 import time
+from importlib.metadata import version
 
 import pyarabic.araby as araby
 
@@ -108,6 +109,7 @@ def main():
     print("| --- | ---: | ---: |")
     for name, a, b in rows:
         print(f"| {name} | {a} | {b} |")
+    print("\nMeasured against pyarabic %s." % version("pyarabic"))
 
 
 if __name__ == "__main__":
